@@ -895,7 +895,9 @@ gtag('js',new Date());gtag('config','G-BRJS5M1CET');gtag('config','AW-781590286'
 
     // De dónde vino la visita (para medir cada campaña).
     const params = new URLSearchParams(location.search);
-    const origen = params.get('utm_source') || (params.get('fbclid') ? 'meta' : params.get('gclid') ? 'google' : 'directo');
+    // ?desde=... marca los links propios (menú de la tienda, mails) sin usar utm, para no pisar en Analytics la fuente original de la visita.
+    const desde = (params.get('desde') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 30);
+    const origen = params.get('utm_source') || (params.get('fbclid') ? 'meta' : params.get('gclid') ? 'google' : desde ? 'tienda: ' + desde : 'directo');
     const campana = params.get('utm_campaign') || '';
 
     function mostrarError(msg, campo){
